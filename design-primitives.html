@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Primitives</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      background: #fff;
+      color: #232323;
+      padding: 40px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #232323;
+      margin-bottom: 24px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px dashed #EEEEEE;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .color-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px;
+      height: 72px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .swatch--light {
+      border: 1px solid #EEEEEE;
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .radius-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .radius-cell {
+      background: #F7F7F7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 160px;
+    }
+
+    .radius-swatch {
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #D95389;
+      color: #D95389;
+      font-size: 13px;
+      font-weight: 600;
+      background: #FDE9EF;
+    }
+
+    .spacing-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .spacing-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .spacing-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spacing-cell {
+      background: #F7F7F7;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spacing-swatch {
+      border: 1.5px solid #D95389;
+      background: #FDE9EF;
+    }
+
+    .spacing-px {
+      font-size: 13px;
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .spacing-token {
+      font-size: 12px;
+      font-weight: 400;
+      color: #545454;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .type-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .type-sample {
+      font-size: 80px;
+      line-height: 1;
+      color: #232323;
+    }
+
+    .type-label {
+      font-size: 13px;
+      font-weight: 400;
+      color: #545454;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle--on  { background: #034991; justify-content: flex-end; }
+    .toggle--off { background: #545454; justify-content: flex-start; }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .radio-item--disabled { cursor: not-allowed; opacity: 0.4; }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #545454;
+      background: #fff;
+      flex-shrink: 0;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+      box-sizing: border-box;
+    }
+
+    .radio-item:not(.radio-item--disabled):hover .radio-circle { border-color: #034991; }
+
+    .radio-circle__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      display: none;
+    }
+
+    .radio-item.selected .radio-circle {
+      border-color: #034991;
+      background: #034991;
+    }
+
+    .radio-item.selected .radio-circle__dot { display: block; }
+
+    .radio-item--error .radio-circle { border-color: #9B1049; }
+    .radio-item--error.selected .radio-circle { background: #9B1049; border-color: #9B1049; }
+
+    .radio-item:focus-within .radio-circle {
+      outline: 2px solid #232323;
+      outline-offset: 2px;
+    }
+
+    .radio-labels { display: flex; flex-direction: column; gap: 4px; }
+    .radio-title   { font-size: 16px; font-weight: 600; color: #232323; line-height: 1.3; }
+    .radio-subtitle { font-size: 14px; font-weight: 400; color: #545454; line-height: 1.3; }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    /* ── Checkboxes ── */
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-item--disabled { cursor: not-allowed; opacity: 0.4; }
+
+    .checkbox-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 2px solid #545454;
+      background: #fff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+      box-sizing: border-box;
+    }
+
+    .checkbox-item:not(.checkbox-item--disabled):hover .checkbox-box { border-color: #034991; }
+
+    .checkbox-box svg { display: none; }
+
+    .checkbox-item.checked .checkbox-box {
+      background: #034991;
+      border-color: #034991;
+    }
+
+    .checkbox-item.checked:not(.checkbox-item--disabled):hover .checkbox-box {
+      background: #02305F;
+      border-color: #02305F;
+    }
+
+    .checkbox-item.checked .checkbox-box svg { display: block; }
+
+    .checkbox-item--error .checkbox-box { border-color: #9B1049; }
+    .checkbox-item--error.checked .checkbox-box { background: #9B1049; border-color: #9B1049; }
+
+    .checkbox-item:focus-within .checkbox-box {
+      outline: 2px solid #232323;
+      outline-offset: 2px;
+    }
+
+    .toggle__thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+    }
+
+    .input-grid--small {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-field__label {
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .input-field__label--lg { font-size: 16px; }
+    .input-field__label--sm { font-size: 14px; }
+
+    .input-field__input {
+      width: 100%;
+      border: 1px solid #EEEEEE;
+      border-radius: 8px;
+      outline: none;
+      color: #232323;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    .input-field__input--lg { font-size: 16px; padding: 8px 12px; }
+    .input-field__input--sm { font-size: 14px; padding: 8px 12px; }
+
+    .input-field__input:focus {
+      border-color: #232323;
+      outline: 2px solid #232323;
+      outline-offset: 2px;
+    }
+
+    .input-field__input--error { border-color: #9B1049; }
+    .input-field__input--error:focus {
+      border-color: #9B1049;
+      outline: 2px solid #232323;
+      outline-offset: 2px;
+    }
+
+    .input-field__hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: #545454;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .input-field__hint--error { color: #9B1049; }
+    .input-field__hint--success { color: #1E874B; }
+
+    .hint-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .hint-icon--info    { background: #232323; color: #fff; }
+    .hint-icon--error   { background: #9B1049; color: #fff; }
+    .hint-icon--success { background: #1E874B; color: #fff; }
+
+    .input-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #545454;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    .input-section-label:first-child {
+      margin-top: 0;
+    }
+
+    @media (max-width: 640px) {
+      .input-grid, .input-grid--small { grid-template-columns: 1fr; }
+    }
+
+    .selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: #fff;
+      color: #034991;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .selector--lg { font-size: 16px; padding: 8px 16px; }
+    .selector--sm { font-size: 14px; padding: 8px 12px; }
+
+    .selector--interactive { border-color: #EEEEEE; background: #fff; }
+    .selector--interactive:hover { background: #F7F7F7; }
+    .selector--interactive.active { border-color: #034991; border-width: 2px; background: #fff; }
+    .selector--interactive.active:hover { background: #E8F0FA; }
+    .selector--interactive:focus-visible { border-color: #034991; border-width: 2px; outline: 2px solid #232323; outline-offset: 2px; }
+    .selector--disabled  { border-color: transparent; background: #EEEEEE; color: #545454; cursor: not-allowed; }
+
+    .selector svg { flex-shrink: 0; }
+
+    @media (max-width: 640px) {
+      body { padding: 24px; }
+      .color-row { grid-template-columns: 1fr; }
+      .radius-row { grid-template-columns: repeat(2, 1fr); }
+      .spacing-row { grid-template-columns: repeat(2, 1fr); }
+      .type-row { grid-template-columns: 1fr; }
+      .btn-section-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Navigation ── */
+    .nav-component {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 24px;
+      background: #FFFFFF;
+      border-top: 1px solid #EEEEEE;
+      border-bottom: 1px solid #EEEEEE;
+      margin: 0 -40px;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav-logo:focus-visible { outline: 2px solid #232323; outline-offset: 4px; border-radius: 4px; }
+
+    /* Search + Filters group */
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Search bar — 4px radius per Figma */
+    .nav-search {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      border: 1px solid #EEEEEE;
+      border-radius: 4px;
+      background: #FFFFFF;
+      overflow: hidden;
+      padding-right: 16px;
+      transition: border-color 0.15s;
+    }
+
+    .nav-search:focus-within { border-color: #232323; outline: 2px solid #232323; outline-offset: 2px; }
+    .nav-search:hover { border-color: #545454; }
+
+    .nav-search__segment {
+      padding: 8px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #232323;
+      white-space: nowrap;
+      cursor: pointer;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      transition: background 0.15s;
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-search__segment:first-child { padding-left: 12px; padding-right: 8px; }
+    .nav-search__segment:hover { background: #F7F7F7; }
+    .nav-search__segment:focus-visible { outline: 2px solid #232323; outline-offset: -2px; }
+
+    .nav-search__divider {
+      width: 1px;
+      height: 16px;
+      background: #EEEEEE;
+      flex-shrink: 0;
+    }
+
+    .nav-search__icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      cursor: pointer;
+      color: #232323;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Filters button — 4px radius per Figma */
+    .nav-filters {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 8px 24px;
+      border: 1px solid #034991;
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: #034991;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .nav-filters:hover { background: #E8F0FA; }
+    .nav-filters:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    /* Right actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Hamburger + avatar pill */
+    .nav-menu-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 4px 4px 8px;
+      border: 1px solid #EEEEEE;
+      border-radius: 999px;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: background 0.15s;
+    }
+
+    .nav-menu-pill:hover { background: #F7F7F7; }
+    .nav-menu-pill:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    .nav-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #034991;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Banner ── */
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      width: 100%;
+    }
+
+    .banner + .banner { margin-top: 16px; }
+
+    .banner--info    { background: #E8F0FA; color: #02305F; }
+    .banner--warning { background: #FFF7E6; color: #784B00; }
+    .banner--error   { background: #FDE9EF; color: #9B1049; }
+
+    .banner__icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .banner__content { flex: 1; }
+
+    .banner__heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: inherit;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .banner__description {
+      font-size: 14px;
+      font-weight: 400;
+      color: inherit;
+      line-height: 1.4;
+    }
+
+    .banner__link {
+      font-size: 14px;
+      font-weight: 600;
+      color: inherit;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .banner__close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+
+    .banner__close:hover { opacity: 1; }
+    .banner__close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    /* ── Inline Banner ── */
+    .inline-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .inline-banner + .inline-banner { margin-top: 16px; }
+
+    .inline-banner--info    { background: #E8F0FA; color: #02305F; }
+    .inline-banner--warning { background: #FFF7E6; color: #784B00; }
+    .inline-banner--error   { background: #FDE9EF; color: #9B1049; }
+    .inline-banner--neutral { background: #F7F7F7; color: #545454; }
+    .inline-banner--success { background: #E7F5EC; color: #005E28; }
+
+    .inline-banner__icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .inline-banner__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inline-banner__heading {
+      font-size: 14px;
+      font-weight: 600;
+      color: inherit;
+      line-height: 1.4;
+    }
+
+    .inline-banner__description {
+      font-size: 14px;
+      font-weight: 400;
+      color: inherit;
+      line-height: 1.4;
+    }
+
+    .inline-banner__close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+
+    .inline-banner__close:hover { opacity: 1; }
+    .inline-banner__close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    /* ── Toast ── */
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #232323;
+      border-radius: 16px;
+      padding: 16px;
+      width: 361px;
+      min-height: 72px;
+    }
+
+    .toast__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toast__heading {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+
+    .toast__description {
+      font-size: 14px;
+      font-weight: 400;
+      color: #EEEEEE;
+      line-height: 1.4;
+    }
+
+    .toast__action {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0 12px;
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.15s;
+    }
+
+    .toast__action:hover { opacity: 0.7; }
+    .toast__action:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; border-radius: 4px; }
+
+    /* ── Popover ── */
+    .popover {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px;
+      width: 294px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .popover__arrow {
+      position: absolute;
+      top: -8px;
+      left: 16px;
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 8px solid #FFFFFF;
+      filter: drop-shadow(0 -2px 2px rgba(0,0,0,0.06));
+    }
+
+    .popover__close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #232323;
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px;
+      transition: background 0.15s;
+    }
+
+    .popover__close:hover { background: #F7F7F7; }
+    .popover__close:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    .popover__artwork {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      background: #F7F7F7;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover__artwork svg { color: #EEEEEE; }
+
+    .popover__body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 24px;
+    }
+
+    .popover__heading {
+      font-size: 18px;
+      font-weight: 600;
+      color: #232323;
+      line-height: 1.4;
+    }
+
+    .popover__text {
+      font-size: 14px;
+      font-weight: 400;
+      color: #545454;
+      line-height: 1.5;
+    }
+
+    .popover__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+    }
+
+    .popover__pagination {
+      font-size: 14px;
+      font-weight: 400;
+      color: #545454;
+    }
+
+    .popover__actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .popover__actions .btn { height: 36px; min-height: unset; }
+
+    /* ── Buttons ── */
+    .btn-table {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .btn-group-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #232323;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-row-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #545454;
+      width: 48px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid #232323;
+      outline-offset: 2px;
+    }
+
+    /* Sizes — min-height locks loading buttons to match text button height */
+    .btn--lg { font-size: 16px; padding: 12px 24px; min-height: 48px; }
+    .btn--md { font-size: 14px; padding: 8px 16px;  min-height: 44px; }
+    .btn--sm { font-size: 14px; padding: 8px 12px;  min-height: 36px; }
+
+    /* Primary — default: Blue 200, hover: Blue 300 */
+    .btn--primary { background: #034991; color: #FFFFFF; border-color: #034991; }
+    .btn--primary:hover:not(:disabled) { background: #02305F; border-color: #02305F; }
+    .btn--primary:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    /* Secondary */
+    .btn--secondary { background: #FFFFFF; color: #034991; border-color: #034991; }
+    .btn--secondary:hover:not(:disabled) { background: #E8F0FA; }
+    .btn--secondary:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    /* Tertiary */
+    .btn--tertiary { background: transparent; color: #034991; border-color: transparent; }
+    .btn--tertiary:hover:not(:disabled) { color: #02305F; }
+    .btn--tertiary:focus-visible { outline: 2px solid #232323; outline-offset: 2px; }
+
+    /* Disabled */
+    .btn:disabled { background: #EEEEEE; color: #545454; border-color: #EEEEEE; cursor: not-allowed; }
+    .btn--secondary:disabled { background: #EEEEEE; border-color: #EEEEEE; }
+
+    /* Loading dots */
+    .btn-dots { display: flex; align-items: center; gap: 4px; }
+    .btn-dots span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: btn-pulse 1.2s ease-in-out infinite;
+    }
+    .btn-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .btn-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes btn-pulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+      40%            { opacity: 1;   transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h2>Colors</h2>
+
+    <div class="color-group">
+
+      <!-- Row: 100 shades -->
+      <div class="color-row">
+        <div class="swatch swatch--light" style="background:#E8F0FA;">
+          <span class="swatch-name">Blue 100</span>
+          <span class="swatch-hex">#E8F0FA</span>
+        </div>
+        <div class="swatch swatch--light" style="background:#E7F5EC;">
+          <span class="swatch-name">Green 100</span>
+          <span class="swatch-hex">#E7F5EC</span>
+        </div>
+        <div class="swatch swatch--light" style="background:#FDE9EF;">
+          <span class="swatch-name">Pink 100</span>
+          <span class="swatch-hex">#FDE9EF</span>
+        </div>
+        <div class="swatch swatch--light" style="background:#FFF7E6;">
+          <span class="swatch-name">Yellow 100</span>
+          <span class="swatch-hex">#FFF7E6</span>
+        </div>
+        <div class="swatch swatch--light" style="background:#F7F7F7;">
+          <span class="swatch-name">Gray 100</span>
+          <span class="swatch-hex">#F7F7F7</span>
+        </div>
+      </div>
+
+      <!-- Row: 200 shades -->
+      <div class="color-row">
+        <div class="swatch" style="background:#034991;">
+          <span class="swatch-name" style="color:#fff;">Blue 200</span>
+          <span class="swatch-hex" style="color:#fff;">#034991</span>
+        </div>
+        <div class="swatch" style="background:#1E874B;">
+          <span class="swatch-name" style="color:#fff;">Green 200</span>
+          <span class="swatch-hex" style="color:#fff;">#1E874B</span>
+        </div>
+        <div class="swatch" style="background:#D95389;">
+          <span class="swatch-name" style="color:#fff;">Pink 200</span>
+          <span class="swatch-hex" style="color:#fff;">#D95389</span>
+        </div>
+        <div class="swatch" style="background:#F5A823;">
+          <span class="swatch-name">Yellow 200</span>
+          <span class="swatch-hex">#F5A823</span>
+        </div>
+        <div class="swatch swatch--light" style="background:#EEEEEE;">
+          <span class="swatch-name">Gray 200</span>
+          <span class="swatch-hex">#EEEEEE</span>
+        </div>
+      </div>
+
+      <!-- Row: 300 shades -->
+      <div class="color-row">
+        <div class="swatch" style="background:#02305F;">
+          <span class="swatch-name" style="color:#fff;">Blue 300</span>
+          <span class="swatch-hex" style="color:#fff;">#02305F</span>
+        </div>
+        <div class="swatch" style="background:#005E28;">
+          <span class="swatch-name" style="color:#fff;">Green 300</span>
+          <span class="swatch-hex" style="color:#fff;">#005E28</span>
+        </div>
+        <div class="swatch" style="background:#9B1049;">
+          <span class="swatch-name" style="color:#fff;">Pink 300</span>
+          <span class="swatch-hex" style="color:#fff;">#9B1049</span>
+        </div>
+        <div class="swatch" style="background:#784B00;">
+          <span class="swatch-name" style="color:#fff;">Yellow 300</span>
+          <span class="swatch-hex" style="color:#fff;">#784B00</span>
+        </div>
+        <div class="swatch" style="background:#545454;">
+          <span class="swatch-name" style="color:#fff;">Gray 300</span>
+          <span class="swatch-hex" style="color:#fff;">#545454</span>
+        </div>
+      </div>
+
+      <!-- Row: White & Black -->
+      <div class="color-row">
+        <div class="swatch swatch--light" style="background:#FFFFFF; grid-column: 5;">
+          <span class="swatch-name">White</span>
+          <span class="swatch-hex">#FFFFFF</span>
+        </div>
+        <div class="swatch" style="background:#232323; grid-column: 5;">
+          <span class="swatch-name" style="color:#fff;">Black</span>
+          <span class="swatch-hex" style="color:#fff;">#232323</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+
+    <div class="type-row">
+      <div class="type-item">
+        <span class="type-sample" style="font-weight:400;">Aa123</span>
+        <span class="type-label">Inter 400</span>
+      </div>
+      <div class="type-item">
+        <span class="type-sample" style="font-weight:600;">Aa123</span>
+        <span class="type-label">Inter 600</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Spacing</h2>
+
+    <div class="spacing-grid">
+      <div class="spacing-row">
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:4px;height:4px;"></div>
+          </div>
+          <span class="spacing-px">4px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:8px;height:8px;"></div>
+          </div>
+          <span class="spacing-px">8px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:12px;height:12px;"></div>
+          </div>
+          <span class="spacing-px">12px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:16px;height:16px;"></div>
+          </div>
+          <span class="spacing-px">16px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:24px;height:24px;"></div>
+          </div>
+          <span class="spacing-px">24px</span>
+        </div>
+      </div>
+
+      <div class="spacing-row">
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:32px;height:32px;"></div>
+          </div>
+          <span class="spacing-px">32px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:40px;height:40px;"></div>
+          </div>
+          <span class="spacing-px">40px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:64px;height:64px;"></div>
+          </div>
+          <span class="spacing-px">64px</span>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-cell">
+            <div class="spacing-swatch" style="width:128px;height:128px;"></div>
+          </div>
+          <span class="spacing-px">128px</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Corner Radius</h2>
+
+    <div class="radius-row">
+      <div class="radius-cell">
+        <div class="radius-swatch" style="border-radius: 4px;">4</div>
+      </div>
+      <div class="radius-cell">
+        <div class="radius-swatch" style="border-radius: 8px;">8</div>
+      </div>
+      <div class="radius-cell">
+        <div class="radius-swatch" style="border-radius: 12px;">12</div>
+      </div>
+      <div class="radius-cell">
+        <div class="radius-swatch" style="border-radius: 16px;">16</div>
+      </div>
+      <div class="radius-cell">
+        <div class="radius-swatch" style="border-radius: 999px;">999</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Toggle</h2>
+    <div class="actions-row">
+      <div class="toggle toggle--on" id="toggle1" onclick="this.classList.toggle('toggle--on'); this.classList.toggle('toggle--off');">
+        <div class="toggle__thumb"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Radio Buttons</h2>
+
+    <div class="radio-row">
+      <div class="radio-group">
+        <label class="radio-item" onclick="this.closest('.radio-group').querySelectorAll('.radio-item').forEach(i=>i.classList.remove('selected')); this.classList.add('selected')">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="radio-item" onclick="this.closest('.radio-group').querySelectorAll('.radio-item').forEach(i=>i.classList.remove('selected')); this.classList.add('selected')">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="radio-item" onclick="this.closest('.radio-group').querySelectorAll('.radio-item').forEach(i=>i.classList.remove('selected')); this.classList.add('selected')">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="radio-group">
+        <label class="radio-item radio-item--error">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="radio-item radio-item--error selected">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="radio-group">
+        <label class="radio-item radio-item--disabled">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="radio-item radio-item--disabled selected">
+          <div class="radio-circle"><div class="radio-circle__dot"></div></div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Checkboxes</h2>
+
+    <div class="radio-row">
+
+      <!-- Interactive group -->
+      <div class="radio-group">
+        <label class="checkbox-item" onclick="this.classList.toggle('checked')">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="checkbox-item" onclick="this.classList.toggle('checked')">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="checkbox-item" onclick="this.classList.toggle('checked')">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Error group -->
+      <div class="radio-group">
+        <label class="checkbox-item checkbox-item--error">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="checkbox-item checkbox-item--error checked">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Disabled group -->
+      <div class="radio-group">
+        <label class="checkbox-item checkbox-item--disabled">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+        <label class="checkbox-item checkbox-item--disabled checked">
+          <div class="checkbox-box">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="radio-labels">
+            <span class="radio-title">Title label</span>
+            <span class="radio-subtitle">Title label</span>
+          </div>
+        </label>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Selectors</h2>
+
+    <p class="input-section-label">Large</p>
+    <div class="selector-row" style="margin-bottom: 12px;">
+      <button class="selector selector--lg selector--interactive" onclick="this.classList.toggle('active')">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Label
+      </button>
+      <button class="selector selector--lg selector--disabled" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Label
+      </button>
+    </div>
+
+    <p class="input-section-label">Small</p>
+    <div class="selector-row">
+      <button class="selector selector--sm selector--interactive" onclick="this.classList.toggle('active')">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Label
+      </button>
+      <button class="selector selector--sm selector--disabled" disabled>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Label
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inputs</h2>
+
+    <p class="input-section-label">Large</p>
+    <div class="input-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="input-field">
+        <label class="input-field__label input-field__label--lg">Label</label>
+        <input class="input-field__input input-field__input--lg" placeholder="Type something...">
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--lg">Label</label>
+        <input class="input-field__input input-field__input--lg input-field__input--error" placeholder="Type something...">
+        <span class="input-field__hint input-field__hint--error"><span class="hint-icon hint-icon--error">!</span> Error message</span>
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--lg">Label</label>
+        <input class="input-field__input input-field__input--lg" placeholder="Type something...">
+        <span class="input-field__hint input-field__hint--success"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><circle cx="12" cy="12" r="10" fill="#1E874B"/><path d="M7 12l3.5 3.5L17 8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Success</span>
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--lg">Label</label>
+        <input class="input-field__input input-field__input--lg" placeholder="Type something..." disabled style="background:#F7F7F7; color:#545454; cursor:not-allowed;">
+      </div>
+    </div>
+
+    <p class="input-section-label">Small</p>
+    <div class="input-grid input-grid--small" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="input-field">
+        <label class="input-field__label input-field__label--sm">Label</label>
+        <input class="input-field__input input-field__input--sm" placeholder="Type something...">
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--sm">Label</label>
+        <input class="input-field__input input-field__input--sm input-field__input--error" placeholder="Type something...">
+        <span class="input-field__hint input-field__hint--error"><span class="hint-icon hint-icon--error">!</span> Error message</span>
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--sm">Label</label>
+        <input class="input-field__input input-field__input--sm" placeholder="Type something...">
+        <span class="input-field__hint input-field__hint--success"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><circle cx="12" cy="12" r="10" fill="#1E874B"/><path d="M7 12l3.5 3.5L17 8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Success</span>
+      </div>
+      <div class="input-field">
+        <label class="input-field__label input-field__label--sm">Label</label>
+        <input class="input-field__input input-field__input--sm" placeholder="Type something..." disabled style="background:#F7F7F7; color:#545454; cursor:not-allowed;">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Buttons</h2>
+
+    <div class="btn-table">
+
+      <!-- Primary -->
+      <div class="btn-group">
+        <span class="btn-group-label">Primary</span>
+        <div class="btn-row">
+          <span class="btn-row-label">Large</span>
+          <button class="btn btn--primary btn--lg">Button</button>
+          <button class="btn btn--primary btn--lg" disabled>Button</button>
+          <button class="btn btn--primary btn--lg"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Medium</span>
+          <button class="btn btn--primary btn--md">Button</button>
+          <button class="btn btn--primary btn--md" disabled>Button</button>
+          <button class="btn btn--primary btn--md"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Small</span>
+          <button class="btn btn--primary btn--sm">Button</button>
+          <button class="btn btn--primary btn--sm" disabled>Button</button>
+          <button class="btn btn--primary btn--sm"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+      </div>
+
+      <!-- Secondary -->
+      <div class="btn-group">
+        <span class="btn-group-label">Secondary</span>
+        <div class="btn-row">
+          <span class="btn-row-label">Large</span>
+          <button class="btn btn--secondary btn--lg">Button</button>
+          <button class="btn btn--secondary btn--lg" disabled>Button</button>
+          <button class="btn btn--secondary btn--lg"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Medium</span>
+          <button class="btn btn--secondary btn--md">Button</button>
+          <button class="btn btn--secondary btn--md" disabled>Button</button>
+          <button class="btn btn--secondary btn--md"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Small</span>
+          <button class="btn btn--secondary btn--sm">Button</button>
+          <button class="btn btn--secondary btn--sm" disabled>Button</button>
+          <button class="btn btn--secondary btn--sm"><span class="btn-dots"><span></span><span></span><span></span></span></button>
+        </div>
+      </div>
+
+      <!-- Tertiary -->
+      <div class="btn-group">
+        <span class="btn-group-label">Tertiary</span>
+        <div class="btn-row">
+          <span class="btn-row-label">Large</span>
+          <button class="btn btn--tertiary btn--lg">Button</button>
+        </div>
+        <div class="btn-row">
+          <span class="btn-row-label">Medium</span>
+          <button class="btn btn--tertiary btn--md">Button</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Navigation</h2>
+
+    <nav class="nav-component">
+
+      <!-- Logo: 176 × 45px -->
+      <a class="nav-logo" href="#" aria-label="Furnished Finder home">
+        <img src="FF.svg" width="176" height="45" alt="Furnished Finder">
+      </a>
+
+      <!-- Search + Filters -->
+      <div class="nav-center">
+        <div class="nav-search" role="search">
+          <button class="nav-search__segment" aria-label="Location">Los Angeles</button>
+          <div class="nav-search__divider"></div>
+          <button class="nav-search__segment" aria-label="Date">May 6</button>
+          <div class="nav-search__divider"></div>
+          <button class="nav-search__segment" aria-label="Price">$0 – $20,000+</button>
+          <div class="nav-search__divider"></div>
+          <button class="nav-search__segment" aria-label="Beds and baths">Beds &amp; Baths</button>
+          <div class="nav-search__divider"></div>
+          <span class="nav-search__icon" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke="#232323" stroke-width="1.5"/>
+              <path d="M13 13L16.5 16.5" stroke="#232323" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <button class="nav-filters" aria-label="Open filters">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M6 10h8M9 15h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Filters
+        </button>
+      </div>
+
+      <!-- Right: CTA + menu pill -->
+      <div class="nav-actions">
+        <button class="btn btn--primary btn--md">List Your Property</button>
+        <button class="nav-menu-pill" aria-label="Menu and account">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M1 3.5h14M1 8h14M1 12.5h14" stroke="#232323" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="nav-avatar" aria-hidden="true">LY</div>
+        </button>
+      </div>
+
+    </nav>
+  </section>
+
+  <section>
+    <h2>Popover</h2>
+
+    <div class="popover" style="margin-top: 16px;">
+      <div class="popover__arrow"></div>
+      <button class="popover__close" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="popover__artwork">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1" y="1" width="16" height="16" rx="2" stroke="#EEEEEE" stroke-width="1.5"/>
+          <path d="M1 12l4-4 3 3 3-4 5 5" stroke="#EEEEEE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="6" r="1.5" fill="#EEEEEE"/>
+        </svg>
+      </div>
+
+      <div class="popover__body">
+        <p class="popover__heading">Heading</p>
+        <p class="popover__text">You can swap out this paragraph instance with any custom content.</p>
+      </div>
+
+      <div class="popover__footer">
+        <span class="popover__pagination">1 of 3</span>
+        <div class="popover__actions">
+          <button class="btn btn--secondary btn--sm">Previous</button>
+          <button class="btn btn--primary btn--sm">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Toast</h2>
+
+    <div class="toast">
+      <div class="toast__icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8l3.5 3.5L13 4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="toast__content">
+        <span class="toast__heading">Heading</span>
+        <span class="toast__description">Description</span>
+      </div>
+      <button class="toast__action">Action</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inline Banner</h2>
+
+    <!-- Info -->
+    <div class="inline-banner inline-banner--info">
+      <svg class="inline-banner__icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#034991"/>
+        <path d="M12 8v4M12 16h.01" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="inline-banner__content">
+        <p class="inline-banner__heading">Listing under review.</p>
+        <p class="inline-banner__description">Our team is verifying your listing details. You'll receive an email once it's approved.</p>
+      </div>
+      <button class="inline-banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Warning -->
+    <div class="inline-banner inline-banner--warning">
+      <svg class="inline-banner__icon" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L22 21H2L12 3z" fill="#784B00"/>
+        <path d="M12 10v4M12 17h.01" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="inline-banner__content">
+        <p class="inline-banner__heading">Incomplete listing.</p>
+        <p class="inline-banner__description">Add missing details to make your property visible to travelers.</p>
+      </div>
+      <button class="inline-banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Error -->
+    <div class="inline-banner inline-banner--error">
+      <svg class="inline-banner__icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#9B1049"/>
+        <path d="M12 8v5M12 16h.01" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="inline-banner__content">
+        <p class="inline-banner__heading">Something went wrong.</p>
+        <p class="inline-banner__description">We couldn't save your changes. Please refresh and try again.</p>
+      </div>
+      <button class="inline-banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Neutral -->
+    <div class="inline-banner inline-banner--neutral">
+      <svg class="inline-banner__icon" viewBox="0 0 24 24" fill="none">
+        <rect x="5" y="11" width="14" height="10" rx="2" fill="#545454"/>
+        <path d="M8 11V7a4 4 0 018 0v4" stroke="#545454" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="12" cy="16" r="1.5" fill="#FFFFFF"/>
+      </svg>
+      <div class="inline-banner__content">
+        <p class="inline-banner__heading">Your listing is secure.</p>
+        <p class="inline-banner__description">We verify the identity of every landlord and tenant.</p>
+      </div>
+      <button class="inline-banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Success -->
+    <div class="inline-banner inline-banner--success">
+      <svg class="inline-banner__icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#1E874B"/>
+        <path d="M7 12l3.5 3.5L17 8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="inline-banner__content">
+        <p class="inline-banner__heading">Listing live and visible.</p>
+        <p class="inline-banner__description">Travelers can now view and contact you directly from search results.</p>
+      </div>
+      <button class="inline-banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Global Banner</h2>
+
+    <!-- Info -->
+    <div class="banner banner--info">
+      <svg class="banner__icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#034991"/>
+        <path d="M12 8v4M12 16h.01" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="banner__content">
+        <p class="banner__heading">Heading</p>
+        <p class="banner__description">Description with <button class="banner__link">action</button>.</p>
+      </div>
+      <button class="banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Warning -->
+    <div class="banner banner--warning">
+      <svg class="banner__icon" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L22 21H2L12 3z" fill="#784B00"/>
+        <path d="M12 10v4M12 17h.01" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="banner__content">
+        <p class="banner__heading">Heading</p>
+        <p class="banner__description">Description with <button class="banner__link">action</button>.</p>
+      </div>
+      <button class="banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Error -->
+    <div class="banner banner--error">
+      <svg class="banner__icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#9B1049"/>
+        <path d="M8 12h8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="banner__content">
+        <p class="banner__heading">Heading</p>
+        <p class="banner__description">Description with <button class="banner__link">action</button>.</p>
+      </div>
+      <button class="banner__close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </section>
+</body>
+</html>
